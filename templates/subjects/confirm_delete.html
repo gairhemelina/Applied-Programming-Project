@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Delete Subject{% endblock %}
+{% block content %}
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h3 class="fw-bold mb-3">Delete Subject</h3>
+        <p>Are you sure you want to delete <strong>{{ object.subject_name }}</strong>?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            <a href="{% url 'subjects:list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

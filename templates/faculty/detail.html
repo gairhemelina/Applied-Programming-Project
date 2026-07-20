@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Faculty Details{% endblock %}
+{% block content %}
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h3 class="fw-bold mb-1">{{ object.first_name }} {{ object.last_name }}</h3>
+                <p class="text-muted mb-0">Faculty ID: {{ object.faculty_id }}</p>
+            </div>
+            <div>
+                <a href="{% url 'faculty:edit' object.pk %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'faculty:delete' object.pk %}" class="btn btn-outline-danger">Delete</a>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6"><strong>Department:</strong> {{ object.department }}</div>
+            <div class="col-md-6"><strong>Qualification:</strong> {{ object.qualification }}</div>
+            <div class="col-md-6"><strong>Phone:</strong> {{ object.phone }}</div>
+            <div class="col-md-6"><strong>Email:</strong> {{ object.email }}</div>
+            <div class="col-12"><strong>Address:</strong> {{ object.address }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

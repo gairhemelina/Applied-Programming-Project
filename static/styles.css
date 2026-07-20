@@ -1,0 +1,11 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.form-control, .form-select {
+    border-radius: 0.5rem;
+}
+
+.card {
+    border-radius: 1rem;
+}

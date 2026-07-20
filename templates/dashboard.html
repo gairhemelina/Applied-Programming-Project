@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Total Students</h6>
+                        <h3 class="fw-bold">{{ total_students }}</h3>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded"><i class="bi bi-people fs-4 text-primary"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Total Courses</h6>
+                        <h3 class="fw-bold">{{ total_courses }}</h3>
+                    </div>
+                    <div class="bg-success bg-opacity-10 p-3 rounded"><i class="bi bi-mortarboard fs-4 text-success"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Total Subjects</h6>
+                        <h3 class="fw-bold">{{ total_subjects }}</h3>
+                    </div>
+                    <div class="bg-warning bg-opacity-10 p-3 rounded"><i class="bi bi-journals fs-4 text-warning"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Total Faculty</h6>
+                        <h3 class="fw-bold">{{ total_faculty }}</h3>
+                    </div>
+                    <div class="bg-info bg-opacity-10 p-3 rounded"><i class="bi bi-person-badge fs-4 text-info"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Total Enrollments</h6>
+                        <h3 class="fw-bold">{{ total_enrollments }}</h3>
+                    </div>
+                    <div class="bg-secondary bg-opacity-10 p-3 rounded"><i class="bi bi-card-checklist fs-4 text-secondary"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Total Exams</h6>
+                        <h3 class="fw-bold">{{ total_exams }}</h3>
+                    </div>
+                    <div class="bg-danger bg-opacity-10 p-3 rounded"><i class="bi bi-file-earmark-text fs-4 text-danger"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted">Total Results</h6>
+                        <h3 class="fw-bold">{{ total_results }}</h3>
+                    </div>
+                    <div class="bg-dark bg-opacity-10 p-3 rounded"><i class="bi bi-graph-up fs-4 text-dark"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white border-0 fw-bold">Recent Students</div>
+            <div class="card-body">
+                {% for student in recent_students %}
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <div>
+                        <div class="fw-semibold">{{ student.first_name }} {{ student.last_name }}</div>
+                        <div class="text-muted small">{{ student.student_id }}</div>
+                    </div>
+                    <span class="badge bg-primary">{{ student.course.course_code }}</span>
+                </div>
+                {% empty %}
+                <p class="text-muted mb-0">No students yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white border-0 fw-bold">Recent Exams</div>
+            <div class="card-body">
+                {% for exam in recent_exams %}
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <div>
+                        <div class="fw-semibold">{{ exam.exam_name }}</div>
+                        <div class="text-muted small">{{ exam.subject.subject_name }}</div>
+                    </div>
+                    <span class="badge bg-warning text-dark">{{ exam.exam_date }}</span>
+                </div>
+                {% empty %}
+                <p class="text-muted mb-0">No exams yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white border-0 fw-bold">Recent Results</div>
+            <div class="card-body">
+                {% for result in recent_results %}
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <div>
+                        <div class="fw-semibold">{{ result.student.first_name }} {{ result.student.last_name }}</div>
+                        <div class="text-muted small">{{ result.exam.exam_name }}</div>
+                    </div>
+                    <span class="badge bg-success">{{ result.grade }}</span>
+                </div>
+                {% empty %}
+                <p class="text-muted mb-0">No results yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

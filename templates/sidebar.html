@@ -1,0 +1,11 @@
+<div class="d-flex flex-column gap-2">
+    <h4 class="text-white mb-4">IMS</h4>
+    <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+    <a class="nav-link {% if '/students/' in request.path %}active{% endif %}" href="{% url 'students:list' %}"><i class="bi bi-people me-2"></i>Students</a>
+    <a class="nav-link {% if '/courses/' in request.path %}active{% endif %}" href="{% url 'courses:list' %}"><i class="bi bi-mortarboard me-2"></i>Courses</a>
+    <a class="nav-link {% if '/subjects/' in request.path %}active{% endif %}" href="{% url 'subjects:list' %}"><i class="bi bi-journals me-2"></i>Subjects</a>
+    <a class="nav-link {% if '/faculty/' in request.path %}active{% endif %}" href="{% url 'faculty:list' %}"><i class="bi bi-person-badge me-2"></i>Faculty</a>
+    <a class="nav-link {% if '/enrollments/' in request.path %}active{% endif %}" href="{% url 'enrollments:list' %}"><i class="bi bi-card-checklist me-2"></i>Enrollments</a>
+    <a class="nav-link {% if '/examinations/' in request.path %}active{% endif %}" href="{% url 'examinations:list' %}"><i class="bi bi-file-earmark-text me-2"></i>Examinations</a>
+    <a class="nav-link {% if '/results/' in request.path %}active{% endif %}" href="{% url 'results:list' %}"><i class="bi bi-graph-up me-2"></i>Results</a>
+</div>

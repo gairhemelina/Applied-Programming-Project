@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Examination Details{% endblock %}
+{% block content %}
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h3 class="fw-bold mb-1">{{ object.exam_name }}</h3>
+                <p class="text-muted mb-0">{{ object.subject }}</p>
+            </div>
+            <div>
+                <a href="{% url 'examinations:edit' object.pk %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'examinations:delete' object.pk %}" class="btn btn-outline-danger">Delete</a>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6"><strong>Exam Type:</strong> {{ object.exam_type }}</div>
+            <div class="col-md-6"><strong>Exam Date:</strong> {{ object.exam_date }}</div>
+            <div class="col-md-6"><strong>Total Marks:</strong> {{ object.total_marks }}</div>
+            <div class="col-md-6"><strong>Pass Marks:</strong> {{ object.pass_marks }}</div>
+            <div class="col-md-6"><strong>Semester:</strong> {{ object.semester }}</div>
+            <div class="col-md-6"><strong>Academic Year:</strong> {{ object.academic_year }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
